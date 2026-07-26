@@ -1,0 +1,1882 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Force Golden Jubilee Institute</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+          --navy: #0B1F5C;
+          --gold: #C9A230;
+          --ivory: #FAFAF7;
+      }
+
+      body {
+          font-family: 'Inter', sans-serif;
+          background-color: var(--ivory);
+          color: #1a1a1a;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+          width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+          background: var(--ivory);
+      }
+      ::-webkit-scrollbar-thumb {
+          background: var(--gold);
+          border-radius: 4px;
+      }
+
+      /* Scroll Progress */
+      #scroll-progress {
+          position: fixed;
+          top: 0;
+          left: 0;
+          height: 3px;
+          background: var(--gold);
+          z-index: 100;
+          width: 0%;
+          transition: width 0.1s ease-out;
+          box-shadow: 0 0 10px var(--gold);
+      }
+
+      /* Marquee Animation */
+      .marquee-container {
+          overflow: hidden;
+          white-space: nowrap;
+      }
+      .marquee-content {
+          display: inline-block;
+          animation: marquee 30s linear infinite;
+      }
+      @keyframes marquee {
+          0% { transform: translateX(100%); }
+          100% { transform: translateX(-100%); }
+      }
+
+      /* 3D Flip Cards */
+      .perspective { perspective: 1000px; }
+      .transform-style-3d { transform-style: preserve-3d; }
+      .backface-hidden { backface-visibility: hidden; }
+      .rotate-y-180 { transform: rotateY(180deg); }
+      .group:hover .flip-inner { transform: rotateY(180deg); }
+
+      /* Glassmorphism Utilities */
+      .glass {
+          background: rgba(255, 255, 255, 0.6);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .glass-navy {
+          background: rgba(11, 31, 92, 0.7);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid rgba(201, 162, 48, 0.3);
+      }
+
+      /* Shimmer Effect */
+      .shimmer {
+          position: relative;
+          overflow: hidden;
+      }
+      .shimmer::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 50%;
+          height: 100%;
+          background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+          transform: skewX(-20deg);
+          animation: shimmer 3s infinite;
+      }
+      @keyframes shimmer {
+          100% { left: 200%; }
+      }
+
+      /* Nav underline animation */
+      .nav-link { position: relative; }
+      .nav-link::after {
+          content: '';
+          position: absolute;
+          width: 0;
+          height: 2px;
+          bottom: -4px;
+          left: 0;
+          background-color: var(--gold);
+          transition: width 0.3s ease;
+      }
+      .nav-link:hover::after { width: 100%; }
+
+      /* Parallax Backgrounds */
+      .bg-parallax {
+          background-attachment: fixed;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+      }
+
+      /* Dropdown specific */
+      .dropdown-menu { display: none; }
+      .group:hover .dropdown-menu { display: block; }
+
+      /* Sub-dropdown */
+      .sub-dropdown-menu { display: none; left: 100%; top: 0; }
+      .sub-group:hover .sub-dropdown-menu { display: block; }
+
+      /* Hide scrollbar for horizontal lists */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      .tilt-card { transition: transform 0.3s ease-out; }
+    </style>
+  </head>
+  <body class="antialiased overflow-x-hidden selection:bg-[#C9A230] selection:text-white">
+    <div id="scroll-progress"></div>
+
+    <!-- Announcement Ticker -->
+    <div class="bg-[#0B1F5C] text-[#C9A230] text-xs py-2 w-full z-50 relative border-b border-[#C9A230]/20 marquee-container">
+      <div class="marquee-content flex gap-8 items-center font-medium tracking-wide">
+        <span>
+          <iconify-icon icon="solar:bell-linear" class="mr-1 align-middle"></iconify-icon>
+          Admissions for 2025-26 are now open. Apply online.
+        </span>
+        <span>
+          <iconify-icon icon="solar:calendar-linear" class="mr-1 align-middle"></iconify-icon>
+          Half-yearly examinations commence next week. Check datesheet.
+        </span>
+        <span>
+          <iconify-icon icon="solar:document-text-linear" class="mr-1 align-middle"></iconify-icon>
+          Latest CBSE Circular uploaded in the portal.
+        </span>
+        <span>
+          <iconify-icon icon="solar:medal-star-linear" class="mr-1 align-middle"></iconify-icon>
+          Congratulations to the Special Wing for winning the zonal athletics
+          meet.
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed w-full z-40 transition-all duration-300 backdrop-blur-md bg-white/80 border-b border-gray-200/50" id="navbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#0B1F5C] flex items-center justify-center text-[#C9A230] border border-[#C9A230]/30 shadow-md">
+              <iconify-icon icon="solar:buildings-linear" class="text-xl"></iconify-icon>
+            </div>
+            <a href="index.html" class="text-2xl font-semibold text-[#0B1F5C] tracking-tighter uppercase">
+              AFGJI
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <nav class="hidden xl:flex space-x-1 items-center text-sm font-medium text-gray-700">
+            <a href="index.html" class="px-3 py-2 text-[#0B1F5C] nav-link transition-colors">
+              Home
+            </a>
+
+            <!-- About Us Dropdown -->
+            <div class="relative group">
+              <button class="px-3 py-2 hover:text-[#0B1F5C] transition-colors flex items-center gap-1 nav-link">
+                About Us
+                <iconify-icon icon="solar:alt-arrow-down-linear"></iconify-icon>
+              </button>
+              <div class="dropdown-menu absolute left-0 mt-2 w-56 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 overflow-hidden transform opacity-0 scale-95 transition-all duration-200 group-hover:opacity-100 group-hover:scale-100 origin-top-left z-50 pt-2">
+                <div class="bg-white/90 p-2 rounded-xl">
+                  <a href="our-school.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg transition-colors">
+                    Our School
+                  </a>
+                  <a href="our-history.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg transition-colors">
+                    Our History
+                  </a>
+                  <a href="management.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg transition-colors">
+                    Management
+                  </a>
+                  <a href="vision-mission.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg transition-colors">
+                    Vision &amp; Mission
+                  </a>
+                  <a href="message-desk.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg transition-colors">
+                    Message Desk
+                  </a>
+                  <a href="mandatory-disclosure.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg transition-colors">
+                    Mandatory Public Disclosure
+                  </a>
+                  <a href="faculty-list.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg transition-colors">
+                    Faculty List
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a href="special-wing.html" class="px-3 py-2 hover:text-[#0B1F5C] transition-colors nav-link">
+              Special Wing
+            </a>
+
+            <!-- Academic Dropdown -->
+            <div class="relative group">
+              <button class="px-3 py-2 hover:text-[#0B1F5C] transition-colors flex items-center gap-1 nav-link">
+                Academic
+                <iconify-icon icon="solar:alt-arrow-down-linear"></iconify-icon>
+              </button>
+              <div class="dropdown-menu absolute left-0 mt-2 w-56 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 z-50 pt-2">
+                <div class="bg-white/90 p-2 rounded-xl">
+                  <a href="rules-regulation.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Rules &amp; Regulation
+                  </a>
+                  <a href="uniform-timing.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Uniform &amp; Timing
+                  </a>
+                  <a href="school-calendar.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    School Calendar
+                  </a>
+                  <a href="syllabus.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Syllabus
+                  </a>
+                  <a href="datesheet.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Datesheet
+                  </a>
+                  <a href="time-table.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Time Table
+                  </a>
+                  <a href="question-bank.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Question Bank
+                  </a>
+                  <a href="book-list-primary.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Book List Primary Wing
+                  </a>
+                  <a href="book-list-senior.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Book List Senior Wing
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admission Dropdown -->
+            <div class="relative group">
+              <button class="px-3 py-2 hover:text-[#0B1F5C] transition-colors flex items-center gap-1 nav-link">
+                Admission
+                <iconify-icon icon="solar:alt-arrow-down-linear"></iconify-icon>
+              </button>
+              <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 z-50 pt-2">
+                <div class="bg-white/90 p-2 rounded-xl">
+                  <a href="online-registration.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Online Registration
+                  </a>
+                  <a href="admission-details.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Admission Details
+                  </a>
+                  <a href="fee-structure.html" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg">
+                    Fee Structure
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- More Dropdown to contain the rest to save space -->
+            <div class="relative group">
+              <button class="px-3 py-2 hover:text-[#0B1F5C] transition-colors flex items-center gap-1 nav-link">
+                More
+                <iconify-icon icon="solar:menu-dots-circle-linear"></iconify-icon>
+              </button>
+              <div class="dropdown-menu absolute right-0 mt-2 w-56 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 z-50 pt-2">
+                <div class="bg-white/90 p-2 rounded-xl">
+                  <!-- Infrastructure -->
+                  <div class="relative sub-group w-full">
+                    <button class="w-full text-left px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg flex justify-between items-center">
+                      Infrastructure
+                      <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+                    </button>
+                    <div class="sub-dropdown-menu absolute w-48 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 -ml-1 mt-0">
+                      <div class="bg-white/90 p-2 rounded-xl">
+                        <a href="infrastructure-special-wing.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Special Wing
+                        </a>
+                        <a href="infrastructure-primary.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Primary Wing
+                        </a>
+                        <a href="infrastructure-senior.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Senior Wing
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Activities -->
+                  <div class="relative sub-group w-full">
+                    <button class="w-full text-left px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg flex justify-between items-center">
+                      Activities
+                      <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+                    </button>
+                    <div class="sub-dropdown-menu absolute w-48 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 -ml-1 mt-0">
+                      <div class="bg-white/90 p-2 rounded-xl">
+                        <a href="activities-special-wing.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Special Wing
+                        </a>
+                        <a href="activities-primary.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Primary Wing
+                        </a>
+                        <a href="activities-senior.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Senior Wing
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Gallery -->
+                  <div class="relative sub-group w-full">
+                    <button class="w-full text-left px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg flex justify-between items-center">
+                      Gallery
+                      <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+                    </button>
+                    <div class="sub-dropdown-menu absolute w-48 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 -ml-1 mt-0">
+                      <div class="bg-white/90 p-2 rounded-xl">
+                        <a href="photo-gallery.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Photo Gallery
+                        </a>
+                        <a href="video-gallery.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Video Gallery
+                        </a>
+                        <a href="media-gallery.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Media Gallery
+                        </a>
+                        <a href="virtual-tour.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Virtual Tour
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Circular -->
+                  <div class="relative sub-group w-full">
+                    <button class="w-full text-left px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg flex justify-between items-center">
+                      Circular
+                      <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+                    </button>
+                    <div class="sub-dropdown-menu absolute w-48 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 -ml-1 mt-0">
+                      <div class="bg-white/90 p-2 rounded-xl">
+                        <a href="cbse-circular.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          CBSE Circular
+                        </a>
+                        <a href="school-circular.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          School Circular
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Magazine -->
+                  <div class="relative sub-group w-full">
+                    <button class="w-full text-left px-4 py-2.5 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 hover:text-[#0B1F5C] rounded-lg flex justify-between items-center">
+                      Magazine
+                      <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+                    </button>
+                    <div class="sub-dropdown-menu absolute w-48 rounded-xl glass shadow-lg ring-1 ring-black ring-opacity-5 -ml-1 mt-0">
+                      <div class="bg-white/90 p-2 rounded-xl">
+                        <a href="swarnima.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Swarnima
+                        </a>
+                        <a href="milestone.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Milestone
+                        </a>
+                        <a href="rashtriya-e-pustakalaya.html" class="block px-4 py-2 text-xs text-gray-700 hover:bg-[#0B1F5C]/5 rounded-lg">
+                          Rashtriya e-Pustakalaya
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="border-t border-gray-100 my-1"></div>
+                  <a href="contact.html" class="block px-4 py-2.5 text-xs font-medium text-[#0B1F5C] hover:bg-[#0B1F5C]/5 rounded-lg">
+                    Contact Us
+                  </a>
+                </div>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Mobile Hamburger Trigger (NEW) -->
+          <div class="flex items-center xl:hidden">
+            <button type="button" id="mob-open-btn" aria-label="Open menu" class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#0B1F5C] hover:bg-[#0B1F5C]/8 focus:outline-none transition-colors">
+              <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MOBILE FULL-SCREEN OVERLAY NAVIGATION  (xl:hidden)
+         Completely new component — no relation to old code
+    ═══════════════════════════════════════════════════════ -->
+    <style>
+      /* ── Overlay shell ── */
+      #mob-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #122270; /* slightly lighter navy */
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        /* hidden state */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.32s cubic-bezier(.4,0,.2,1),
+                    visibility 0.32s cubic-bezier(.4,0,.2,1);
+      }
+      #mob-overlay.mob-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      /* ── Scrollable content area ── */
+      #mob-overlay-body {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 24px 40px;
+      }
+      #mob-overlay-body::-webkit-scrollbar { display: none; }
+      #mob-overlay-body { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* ── Top bar inside overlay ── */
+      #mob-overlay-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(201,162,48,0.15);
+        flex-shrink: 0;
+      }
+
+      /* ── Close button ── */
+      #mob-close-btn {
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: rgba(250,250,247,0.7);
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.1);
+        cursor: pointer;
+        transition: color 0.2s, background 0.2s, border-color 0.2s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #mob-close-btn:hover, #mob-close-btn:focus-visible {
+        color: #FAFAF7;
+        background: rgba(255,255,255,0.08);
+        border-color: rgba(201,162,48,0.4);
+        outline: none;
+      }
+
+      /* ── Nav items ── */
+      .mob-nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 14px 0;
+        font-size: 1.125rem;   /* 18px */
+        font-weight: 500;
+        color: #FAFAF7;
+        letter-spacing: -0.01em;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        transition: color 0.2s;
+        -webkit-tap-highlight-color: transparent;
+        text-align: left;
+      }
+      .mob-nav-item:last-child { border-bottom: none; }
+      .mob-nav-item:hover, .mob-nav-item:focus-visible { color: #C9A230; outline: none; }
+      .mob-nav-item.mob-active { color: #C9A230; }
+
+      .mob-nav-label { display: flex; align-items: center; gap: 12px; }
+      .mob-nav-icon { color: #C9A230; opacity: 0.85; font-size: 1.1rem; flex-shrink: 0; }
+
+      /* chevron */
+      .mob-chevron {
+        font-size: 0.9rem;
+        color: rgba(250,250,247,0.4);
+        transition: transform 0.28s cubic-bezier(.4,0,.2,1), color 0.2s;
+        flex-shrink: 0;
+      }
+      .mob-nav-item.mob-active .mob-chevron {
+        transform: rotate(180deg);
+        color: #C9A230;
+      }
+
+      /* ── Accordion panel ── */
+      .mob-accordion-panel {
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.35s cubic-bezier(.4,0,.2,1),
+                    opacity 0.28s ease;
+        opacity: 0;
+      }
+      .mob-accordion-panel.mob-panel-open {
+        max-height: 1200px; /* generous ceiling */
+        opacity: 1;
+      }
+
+      .mob-panel-inner {
+        padding: 6px 0 14px 34px;
+        border-left: 1px solid rgba(201,162,48,0.2);
+        margin-left: 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      /* sub-group header inside panel */
+      .mob-sub-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px 0 10px 4px;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: rgba(250,250,247,0.8);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        transition: color 0.2s;
+        -webkit-tap-highlight-color: transparent;
+        text-align: left;
+      }
+      .mob-sub-header:hover { color: #C9A230; }
+      .mob-sub-header.mob-sub-active { color: #C9A230; }
+      .mob-sub-chevron {
+        font-size: 0.75rem;
+        color: rgba(250,250,247,0.3);
+        transition: transform 0.25s cubic-bezier(.4,0,.2,1), color 0.2s;
+        flex-shrink: 0;
+      }
+      .mob-sub-header.mob-sub-active .mob-sub-chevron {
+        transform: rotate(180deg);
+        color: #C9A230;
+      }
+
+      /* sub accordion */
+      .mob-sub-panel {
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.3s cubic-bezier(.4,0,.2,1), opacity 0.25s ease;
+        opacity: 0;
+      }
+      .mob-sub-panel.mob-sub-open { max-height: 600px; opacity: 1; }
+
+      .mob-sub-inner {
+        padding: 6px 0 8px 14px;
+        border-left: 1px solid rgba(255,255,255,0.08);
+        margin-left: 2px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      /* leaf links */
+      .mob-leaf {
+        display: block;
+        padding: 8px 4px;
+        font-size: 0.875rem;
+        color: rgba(209,213,219,1); /* gray-300 */
+        text-decoration: none;
+        border-radius: 6px;
+        transition: color 0.2s, background 0.2s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mob-leaf:hover { color: #FAFAF7; background: rgba(255,255,255,0.05); }
+
+      .mob-sub-leaf {
+        display: block;
+        padding: 7px 4px;
+        font-size: 0.8125rem;
+        color: rgba(156,163,175,1); /* gray-400 */
+        text-decoration: none;
+        border-radius: 4px;
+        transition: color 0.2s, background 0.2s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mob-sub-leaf:hover { color: #FAFAF7; background: rgba(255,255,255,0.05); }
+
+      /* ── Contact CTA ── */
+      .mob-contact-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: 32px;
+        padding: 15px 0;
+        background: #C9A230;
+        color: #0B1F5C;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mob-contact-cta:hover { background: #FAFAF7; }
+
+      /* ── Section divider label ── */
+      .mob-section-label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(201,162,48,0.55);
+        padding: 20px 0 6px;
+      }
+    </style>
+
+    <div id="mob-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <!-- Top bar -->
+      <div id="mob-overlay-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(201,162,48,0.1);border:1px solid rgba(201,162,48,0.3);display:flex;align-items:center;justify-content:center;color:#C9A230;">
+            <iconify-icon icon="solar:buildings-linear" style="font-size:1.1rem;"></iconify-icon>
+          </div>
+          <span style="font-size:1.1rem;font-weight:600;color:#FAFAF7;letter-spacing:-0.01em;text-transform:uppercase;">AFGJI</span>
+        </div>
+        <button id="mob-close-btn" aria-label="Close menu">
+          <iconify-icon icon="solar:close-square-linear" style="font-size:1.4rem;"></iconify-icon>
+        </button>
+      </div>
+
+      <!-- Scrollable body -->
+      <div id="mob-overlay-body">
+
+        <!-- ─── Home ─── -->
+        <div class="mob-section-label">Main</div>
+        <a href="index.html" class="mob-nav-item">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:home-angle-linear" class="mob-nav-icon"></iconify-icon>
+            Home
+          </span>
+        </a>
+
+        <!-- ─── About Us ─── -->
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-about">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:info-circle-linear" class="mob-nav-icon"></iconify-icon>
+            About Us
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-about">
+          <div class="mob-panel-inner">
+            <a href="our-school.html" class="mob-leaf">Our School</a>
+            <a href="our-history.html" class="mob-leaf">Our History</a>
+            <a href="management.html" class="mob-leaf">Management</a>
+            <a href="vision-mission.html" class="mob-leaf">Vision &amp; Mission</a>
+            <a href="message-desk.html" class="mob-leaf">Message Desk</a>
+            <a href="mandatory-disclosure.html" class="mob-leaf">Mandatory Public Disclosure</a>
+            <a href="faculty-list.html" class="mob-leaf">Faculty List</a>
+          </div>
+        </div>
+
+        <!-- ─── Special Wing ─── -->
+        <a href="special-wing.html" class="mob-nav-item">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:hand-heart-linear" class="mob-nav-icon"></iconify-icon>
+            Special Wing
+          </span>
+        </a>
+
+        <!-- ─── Academic ─── -->
+        <div class="mob-section-label">Academics &amp; Admin</div>
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-academic">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:book-bookmark-linear" class="mob-nav-icon"></iconify-icon>
+            Academic
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-academic">
+          <div class="mob-panel-inner">
+            <a href="rules-regulation.html" class="mob-leaf">Rules &amp; Regulation</a>
+            <a href="uniform-timing.html" class="mob-leaf">Uniform &amp; Timing</a>
+            <a href="school-calendar.html" class="mob-leaf">School Calendar</a>
+            <a href="syllabus.html" class="mob-leaf">Syllabus</a>
+            <a href="datesheet.html" class="mob-leaf">Datesheet</a>
+            <a href="time-table.html" class="mob-leaf">Time Table</a>
+            <a href="question-bank.html" class="mob-leaf">Question Bank</a>
+            <a href="book-list-primary.html" class="mob-leaf">Book List – Primary Wing</a>
+            <a href="book-list-senior.html" class="mob-leaf">Book List – Senior Wing</a>
+          </div>
+        </div>
+
+        <!-- ─── Admission ─── -->
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-admission">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:document-add-linear" class="mob-nav-icon"></iconify-icon>
+            Admission
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-admission">
+          <div class="mob-panel-inner">
+            <a href="online-registration.html" class="mob-leaf">Online Registration</a>
+            <a href="admission-details.html" class="mob-leaf">Admission Details</a>
+            <a href="fee-structure.html" class="mob-leaf">Fee Structure</a>
+          </div>
+        </div>
+
+        <!-- ─── Infrastructure ─── -->
+        <div class="mob-section-label">Campus &amp; Activities</div>
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-infra">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:buildings-2-linear" class="mob-nav-icon"></iconify-icon>
+            Infrastructure
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-infra">
+          <div class="mob-panel-inner">
+            <a href="infrastructure-special-wing.html" class="mob-leaf">Special Wing (Special School)</a>
+            <a href="infrastructure-primary.html" class="mob-leaf">Primary Wing</a>
+            <a href="infrastructure-senior.html" class="mob-leaf">Senior Wing</a>
+          </div>
+        </div>
+
+        <!-- ─── Activities ─── -->
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-activities">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:running-round-linear" class="mob-nav-icon"></iconify-icon>
+            Activities
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-activities">
+          <div class="mob-panel-inner">
+            <a href="activities-special-wing.html" class="mob-leaf">Special Wing (Special School)</a>
+            <a href="activities-primary.html" class="mob-leaf">Primary Wing</a>
+            <a href="activities-senior.html" class="mob-leaf">Senior Wing</a>
+          </div>
+        </div>
+
+        <!-- ─── Gallery ─── -->
+        <div class="mob-section-label">Media &amp; Publications</div>
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-gallery">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:gallery-wide-linear" class="mob-nav-icon"></iconify-icon>
+            Gallery
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-gallery">
+          <div class="mob-panel-inner">
+            <a href="photo-gallery.html" class="mob-leaf">Photo Gallery</a>
+            <a href="video-gallery.html" class="mob-leaf">Video Gallery</a>
+            <a href="media-gallery.html" class="mob-leaf">Media Gallery</a>
+            <a href="virtual-tour.html" class="mob-leaf">Virtual Tour</a>
+          </div>
+        </div>
+
+        <!-- ─── Circular ─── -->
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-circular">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:document-text-linear" class="mob-nav-icon"></iconify-icon>
+            Circular
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-circular">
+          <div class="mob-panel-inner">
+            <a href="cbse-circular.html" class="mob-leaf">CBSE Circular</a>
+            <a href="school-circular.html" class="mob-leaf">School Circular</a>
+          </div>
+        </div>
+
+        <!-- ─── Magazine ─── -->
+        <button class="mob-nav-item mob-accordion-trigger" data-target="mob-magazine">
+          <span class="mob-nav-label">
+            <iconify-icon icon="solar:notebook-bookmark-linear" class="mob-nav-icon"></iconify-icon>
+            Magazine
+          </span>
+          <iconify-icon icon="solar:alt-arrow-down-linear" class="mob-chevron"></iconify-icon>
+        </button>
+        <div class="mob-accordion-panel" id="mob-magazine">
+          <div class="mob-panel-inner">
+            <a href="swarnima.html" class="mob-leaf">Swarnima</a>
+            <a href="milestone.html" class="mob-leaf">Milestone</a>
+            <a href="rashtriya-e-pustakalaya.html" class="mob-leaf">Rashtriya e-Pustakalaya</a>
+          </div>
+        </div>
+
+        <!-- ─── Contact CTA ─── -->
+        <a href="contact.html" class="mob-contact-cta">
+          Contact Us
+          <iconify-icon icon="solar:arrow-right-linear" style="font-size:1.1rem;"></iconify-icon>
+        </a>
+
+      </div><!-- /mob-overlay-body -->
+    </div><!-- /mob-overlay -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <main>
+      <!-- Section 1: Hero -->
+      <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-parallax" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&amp;w=2070&amp;auto=format&amp;fit=crop');">
+        <!-- Depth layers -->
+        <div class="absolute inset-0 bg-[#0B1F5C]/70 z-10 backdrop-blur-[2px]"></div>
+
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 z-20 pointer-events-none opacity-20">
+          <iconify-icon icon="solar:star-fall-linear" class="absolute top-1/4 left-1/4 text-6xl text-white animate-pulse"></iconify-icon>
+          <iconify-icon icon="solar:shield-star-linear" class="absolute bottom-1/3 right-1/4 text-8xl text-white opacity-50"></iconify-icon>
+        </div>
+
+        <div class="relative z-30 text-center px-4 max-w-5xl mx-auto transform translate-y-8 animate-[fade-in-up_1s_ease-out_forwards]">
+          <h1 class="text-4xl md:text-5xl lg:text-7xl font-semibold text-white tracking-tight leading-tight mb-6 drop-shadow-2xl hover:scale-[1.02] transition-transform duration-500">
+            India's First Inclusive School
+            <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#C9A230] to-yellow-200 shimmer">
+              Shaping Leaders Since 1986
+            </span>
+          </h1>
+          <p class="text-lg md:text-xl text-gray-200 mb-10 font-light tracking-wide drop-shadow-md">
+            Air Force Golden Jubilee Institute, Subroto Park, New Delhi
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="#" class="group relative px-8 py-3.5 bg-[#C9A230] text-white text-sm font-medium rounded-full overflow-hidden shadow-lg shadow-[#C9A230]/40 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-[#C9A230]/50">
+              <span class="relative z-10 flex items-center gap-2">
+                Apply for Admission 2025–26
+                <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+              </span>
+              <div class="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 group-hover:scale-100 group-hover:bg-white/20 z-0"></div>
+            </a>
+            <a href="#" class="px-8 py-3.5 border border-[#C9A230] text-[#C9A230] bg-[#0B1F5C]/40 backdrop-blur-sm text-sm font-medium rounded-full transition-all hover:bg-[#C9A230] hover:text-white">
+              Explore Our Legacy
+            </a>
+          </div>
+        </div>
+
+        <!-- Trust Bar -->
+        <div class="absolute bottom-0 left-0 w-full z-30 glass border-x-0 border-b-0 py-4 hidden md:block">
+          <div class="max-w-7xl mx-auto px-4 flex justify-between items-center text-xs font-medium text-white/90 uppercase tracking-widest">
+            <span class="flex items-center gap-2">
+              <iconify-icon icon="solar:history-linear" class="text-[#C9A230] text-lg"></iconify-icon>
+              Est. 1982
+            </span>
+            <span>•</span>
+            <span class="flex items-center gap-2">
+              <iconify-icon icon="solar:diploma-verified-linear" class="text-[#C9A230] text-lg"></iconify-icon>
+              CBSE Affiliated
+            </span>
+            <span>•</span>
+            <span class="flex items-center gap-2">
+              <iconify-icon icon="solar:users-group-two-rounded-linear" class="text-[#C9A230] text-lg"></iconify-icon>
+              2,200+ Students
+            </span>
+            <span>•</span>
+            <span class="flex items-center gap-2">
+              <iconify-icon icon="solar:star-circle-linear" class="text-[#C9A230] text-lg"></iconify-icon>
+              Asia's First Inclusive School
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: About AFGJI -->
+      <section class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#0B1F5C] to-transparent opacity-20 rounded-2xl transform translate-x-4 translate-y-4 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" alt="School Building" class="relative z-10 w-full h-[520px] object-cover rounded-2xl shadow-xl transition-transform duration-500 group-hover:scale-[1.02]">
+            </div>
+
+            <div>
+              <div class="inline-flex items-center gap-2 text-[#C9A230] text-xs font-semibold tracking-widest uppercase mb-4">
+                <span class="w-8 h-[1px] bg-[#C9A230]"></span>
+                About Us
+              </div>
+              <h2 class="text-3xl md:text-4xl font-semibold text-[#0B1F5C] tracking-tight mb-2">
+                A Legacy Born from Service
+              </h2>
+              <h3 class="text-lg text-gray-500 font-medium mb-6">
+                Conceived in 1982. Asia's First. Still Unmatched.
+              </h3>
+
+              <p class="text-gray-600 text-sm leading-relaxed mb-8">
+                Air Force Golden Jubilee Institute was founded with a unique
+                vision to provide an inclusive educational environment. What
+                started as an endeavor for special children has blossomed into a
+                premier institution where students from diverse backgrounds and
+                abilities learn, grow, and thrive together under the ethos of
+                the Indian Air Force.
+              </p>
+
+              <!-- Glassmorphism Quote -->
+              <div class="glass p-6 rounded-xl border-l-4 border-l-[#C9A230] shadow-sm transform transition-transform hover:-translate-y-1 hover:shadow-md bg-gray-50/80">
+                <iconify-icon icon="solar:quote-left-linear" class="text-3xl text-[#C9A230]/40 mb-2"></iconify-icon>
+                <p class="text-[#0B1F5C] font-medium italic text-base">
+                  "Education is not preparation for life — it is life itself."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Stats (Parallax & Counters) -->
+      <section class="py-24 relative bg-parallax" style="background-image: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&amp;w=2070&amp;auto=format&amp;fit=crop');">
+        <div class="absolute inset-0 bg-[#0B1F5C]/85 backdrop-blur-sm"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-semibold text-white tracking-tight">
+              AFGJI By The Numbers
+            </h2>
+            <div class="w-16 h-1 bg-[#C9A230] mx-auto mt-4 rounded-full shimmer"></div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <!-- Stat Card -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-[#C9A230]/30 rounded-2xl p-6 text-center shadow-xl backdrop-blur-md transform transition-transform hover:-translate-y-2 group">
+              <div class="text-4xl md:text-5xl font-semibold text-[#C9A230] mb-2 font-mono tabular-nums">
+                <span class="counter" data-target="40">0</span>
+                +
+              </div>
+              <div class="text-xs text-gray-300 uppercase tracking-widest font-medium group-hover:text-white transition-colors">
+                Years of Excellence
+              </div>
+            </div>
+            <!-- Stat Card -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-[#C9A230]/30 rounded-2xl p-6 text-center shadow-xl backdrop-blur-md transform transition-transform hover:-translate-y-2 group">
+              <div class="text-4xl md:text-5xl font-semibold text-[#C9A230] mb-2 font-mono tabular-nums">
+                <span class="counter" data-target="2200">0</span>
+                +
+              </div>
+              <div class="text-xs text-gray-300 uppercase tracking-widest font-medium group-hover:text-white transition-colors">
+                Students
+              </div>
+            </div>
+            <!-- Stat Card -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-[#C9A230]/30 rounded-2xl p-6 text-center shadow-xl backdrop-blur-md transform transition-transform hover:-translate-y-2 group">
+              <div class="text-4xl md:text-5xl font-semibold text-[#C9A230] mb-2 font-mono tabular-nums">
+                <span class="counter" data-target="1982">0</span>
+              </div>
+              <div class="text-xs text-gray-300 uppercase tracking-widest font-medium group-hover:text-white transition-colors">
+                Founded
+              </div>
+            </div>
+            <!-- Stat Card -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-[#C9A230]/30 rounded-2xl p-6 text-center shadow-xl backdrop-blur-md transform transition-transform hover:-translate-y-2 group">
+              <div class="text-4xl md:text-5xl font-semibold text-[#C9A230] mb-2 font-mono tabular-nums">
+                <span class="counter" data-target="118">0</span>
+                +
+              </div>
+              <div class="text-xs text-gray-300 uppercase tracking-widest font-medium group-hover:text-white transition-colors">
+                Special Wing Students
+              </div>
+            </div>
+            <!-- Stat Card -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-[#C9A230]/30 rounded-2xl p-6 text-center shadow-xl backdrop-blur-md transform transition-transform hover:-translate-y-2 group">
+              <div class="text-4xl md:text-5xl font-semibold text-[#C9A230] mb-2 font-mono tabular-nums">
+                <span class="counter" data-target="7">0</span>.9</div>
+              <div class="text-xs text-gray-300 uppercase tracking-widest font-medium group-hover:text-white transition-colors">
+                Acres Campus
+              </div>
+            </div>
+            <!-- Stat Card -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-[#C9A230]/30 rounded-2xl p-6 text-center shadow-xl backdrop-blur-md transform transition-transform hover:-translate-y-2 group">
+              <div class="text-4xl md:text-5xl font-semibold text-[#C9A230] mb-2 font-mono tabular-nums">
+                1st
+              </div>
+              <div class="text-xs text-gray-300 uppercase tracking-widest font-medium group-hover:text-white transition-colors">
+                Inclusive School in Asia
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Why AFGJI (3D Flip Cards) -->
+      <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-semibold text-[#0B1F5C] tracking-tight">
+              Why Parents Choose Us
+            </h2>
+            <p class="text-sm text-gray-500 mt-2">
+              The pillars that make us distinct.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <!-- Flip Card 1 -->
+            <div class="group h-64 perspective cursor-pointer">
+              <div class="relative w-full h-full transform-style-3d transition-transform duration-700 flip-inner shadow-sm rounded-xl">
+                <!-- Front -->
+                <div class="absolute w-full h-full backface-hidden bg-white rounded-xl border border-gray-100 flex flex-col items-center justify-center p-6">
+                  <div class="w-12 h-12 bg-blue-50 text-[#0B1F5C] rounded-full flex items-center justify-center mb-4">
+                    <iconify-icon icon="solar:infinity-linear" class="text-2xl"></iconify-icon>
+                  </div>
+                  <h3 class="text-sm font-semibold text-center text-gray-800">
+                    Pioneer of Inclusive
+                  </h3>
+                </div>
+                <!-- Back -->
+                <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-[#0B1F5C] rounded-xl p-6 flex items-center justify-center text-center relative overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                  <p class="text-white text-xs leading-relaxed relative z-10">
+                    Seamless integration of differently-abled children into
+                    mainstream education, setting a benchmark across Asia.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flip Card 2 -->
+            <div class="group h-64 perspective cursor-pointer">
+              <div class="relative w-full h-full transform-style-3d transition-transform duration-700 flip-inner shadow-sm rounded-xl">
+                <!-- Front -->
+                <div class="absolute w-full h-full backface-hidden bg-white rounded-xl border border-gray-100 flex flex-col items-center justify-center p-6">
+                  <div class="w-12 h-12 bg-blue-50 text-[#0B1F5C] rounded-full flex items-center justify-center mb-4">
+                    <iconify-icon icon="solar:book-bookmark-linear" class="text-2xl"></iconify-icon>
+                  </div>
+                  <h3 class="text-sm font-semibold text-center text-gray-800">
+                    Academic Excellence
+                  </h3>
+                </div>
+                <!-- Back -->
+                <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-[#0B1F5C] rounded-xl p-6 flex items-center justify-center text-center relative overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                  <p class="text-white text-xs leading-relaxed relative z-10">
+                    Consistently producing top-tier results in CBSE board
+                    examinations with state-of-the-art learning methodologies.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flip Card 3 -->
+            <div class="group h-64 perspective cursor-pointer">
+              <div class="relative w-full h-full transform-style-3d transition-transform duration-700 flip-inner shadow-sm rounded-xl">
+                <!-- Front -->
+                <div class="absolute w-full h-full backface-hidden bg-white rounded-xl border border-gray-100 flex flex-col items-center justify-center p-6">
+                  <div class="w-12 h-12 bg-blue-50 text-[#0B1F5C] rounded-full flex items-center justify-center mb-4">
+                    <iconify-icon icon="solar:shield-check-linear" class="text-2xl"></iconify-icon>
+                  </div>
+                  <h3 class="text-sm font-semibold text-center text-gray-800">
+                    Air Force Values
+                  </h3>
+                </div>
+                <!-- Back -->
+                <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-[#0B1F5C] rounded-xl p-6 flex items-center justify-center text-center relative overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                  <p class="text-white text-xs leading-relaxed relative z-10">
+                    Instilling discipline, integrity, and patriotism, heavily
+                    influenced by the core ethos of the Indian Armed Forces.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flip Card 4 -->
+            <div class="group h-64 perspective cursor-pointer">
+              <div class="relative w-full h-full transform-style-3d transition-transform duration-700 flip-inner shadow-sm rounded-xl">
+                <!-- Front -->
+                <div class="absolute w-full h-full backface-hidden bg-white rounded-xl border border-gray-100 flex flex-col items-center justify-center p-6">
+                  <div class="w-12 h-12 bg-blue-50 text-[#0B1F5C] rounded-full flex items-center justify-center mb-4">
+                    <iconify-icon icon="solar:basketball-linear" class="text-2xl"></iconify-icon>
+                  </div>
+                  <h3 class="text-sm font-semibold text-center text-gray-800">
+                    Holistic Development
+                  </h3>
+                </div>
+                <!-- Back -->
+                <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-[#0B1F5C] rounded-xl p-6 flex items-center justify-center text-center relative overflow-hidden">
+                  <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                  <p class="text-white text-xs leading-relaxed relative z-10">
+                    Vast 7.9-acre campus equipped with extensive sports
+                    facilities, art rooms, and auditoriums to nurture every
+                    talent.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flip Card 5 -->
+            <div class="group h-64 perspective cursor-pointer">
+              <div class="relative w-full h-full transform-style-3d transition-transform duration-700 flip-inner shadow-sm rounded-xl">
+                <!-- Front -->
+                <div class="absolute w-full h-full backface-hidden bg-white rounded-xl border border-gray-100 flex flex-col items-center justify-center p-6">
+                  <div class="w-12 h-12 bg-blue-50 text-[#0B1F5C] rounded-full flex items-center justify-center mb-4">
+                    <iconify-icon icon="solar:heart-angle-linear" class="text-2xl"></iconify-icon>
+                  </div>
+                  <h3 class="text-sm font-semibold text-center text-gray-800">
+                    Dedicated Special Wing
+                  </h3>
+                </div>
+                <!-- Back -->
+                <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-[#0B1F5C] rounded-xl p-6 flex items-center justify-center text-center relative overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                  <p class="text-white text-xs leading-relaxed relative z-10">
+                    Specialized educators and therapists providing
+                    individualized care and functional academics to special
+                    needs students.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Achievements & Toppers -->
+      <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+          <div class="flex justify-between items-end">
+            <div>
+              <h2 class="text-3xl font-semibold text-[#0B1F5C] tracking-tight">
+                Excellence, Recognised
+              </h2>
+              <h3 class="text-sm text-gray-500 font-medium mt-1">
+                Our Students. Their Glory.
+              </h3>
+            </div>
+            <div class="hidden sm:flex gap-2">
+              <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#C9A230] hover:text-[#C9A230] transition-colors">
+                <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+              </button>
+              <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#C9A230] hover:text-[#C9A230] transition-colors">
+                <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Carousel -->
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 px-4 sm:px-6 lg:px-8 pb-12 no-scrollbar">
+          <!-- Topper Card -->
+          <div class="snap-center shrink-0 w-[280px] sm:w-[320px] bg-[#0B1F5C] rounded-2xl border-2 border-[#C9A230] relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0B1F5C] z-10"></div>
+            <img src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="w-full h-[400px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute bottom-0 left-0 w-full p-6 z-20">
+              <div class="text-[#C9A230] text-3xl font-semibold tracking-tighter mb-1 shimmer">
+                98.6%
+              </div>
+              <h4 class="text-white text-lg font-medium">Aarav Sharma</h4>
+              <p class="text-gray-400 text-xs uppercase tracking-widest">
+                Science Stream (CBSE Class XII)
+              </p>
+            </div>
+          </div>
+
+          <!-- Topper Card -->
+          <div class="snap-center shrink-0 w-[280px] sm:w-[320px] bg-[#0B1F5C] rounded-2xl border-2 border-[#C9A230] relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0B1F5C] z-10"></div>
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="w-full h-[400px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute bottom-0 left-0 w-full p-6 z-20">
+              <div class="text-[#C9A230] text-3xl font-semibold tracking-tighter mb-1 shimmer">
+                97.8%
+              </div>
+              <h4 class="text-white text-lg font-medium">Priya Patel</h4>
+              <p class="text-gray-400 text-xs uppercase tracking-widest">
+                Humanities Stream (CBSE Class XII)
+              </p>
+            </div>
+          </div>
+
+          <!-- Award Photo -->
+          <div class="snap-center shrink-0 w-[360px] sm:w-[480px] h-[400px] rounded-2xl overflow-hidden relative group">
+            <img src="https://images.unsplash.com/photo-1561489413-985b06da5bee?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+              <span class="text-white font-medium px-4 py-2 border border-white/50 rounded-full glass">
+                Zonal Sports Championship 2024
+              </span>
+            </div>
+          </div>
+
+          <!-- Newspaper Clippings -->
+          <div class="snap-center shrink-0 w-[280px] h-[400px] flex flex-col gap-4">
+            <div class="flex-1 bg-gray-100 rounded-xl overflow-hidden border border-gray-200 relative group cursor-pointer">
+              <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 transition-all">
+              <div class="absolute bottom-0 w-full bg-white/90 backdrop-blur text-xs p-2 text-center text-gray-800 font-medium border-t border-gray-200">
+                Times of India Coverage
+              </div>
+            </div>
+            <div class="flex-1 bg-gray-100 rounded-xl overflow-hidden border border-gray-200 relative group cursor-pointer">
+              <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 transition-all">
+              <div class="absolute bottom-0 w-full bg-white/90 backdrop-blur text-xs p-2 text-center text-gray-800 font-medium border-t border-gray-200">
+                Hindustan Times Coverage
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Campus Life Gallery -->
+      <section class="py-24 bg-[#FAFAF7]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-semibold text-[#0B1F5C] tracking-tight">
+              Life at AFGJI
+            </h2>
+            <h3 class="text-sm text-gray-500 font-medium mt-1">
+              7.9 Acres. Infinite Possibilities.
+            </h3>
+          </div>
+
+          <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            <!-- Gallery Item -->
+            <div class="relative group rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-xl transition-shadow glass bg-white/40 p-1 border border-white">
+              <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full rounded-lg object-cover" alt="Library">
+              <div class="absolute inset-1 bg-[#0B1F5C]/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                <span class="text-white text-sm font-medium tracking-wide">
+                  Digital Library
+                </span>
+              </div>
+            </div>
+            <!-- Gallery Item -->
+            <div class="relative group rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-xl transition-shadow glass bg-white/40 p-1 border border-white">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full rounded-lg object-cover" alt="Classroom">
+              <div class="absolute inset-1 bg-[#0B1F5C]/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                <span class="text-white text-sm font-medium tracking-wide">
+                  Interactive Classrooms
+                </span>
+              </div>
+            </div>
+            <!-- Gallery Item -->
+            <div class="relative group rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-xl transition-shadow glass bg-white/40 p-1 border border-white">
+              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full rounded-lg object-cover" alt="Sports Ground">
+              <div class="absolute inset-1 bg-[#0B1F5C]/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                <span class="text-white text-sm font-medium tracking-wide">
+                  Athletics Track
+                </span>
+              </div>
+            </div>
+            <!-- Gallery Item -->
+            <div class="relative group rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-xl transition-shadow glass bg-white/40 p-1 border border-white">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full rounded-lg object-cover" alt="Science Lab">
+              <div class="absolute inset-1 bg-[#0B1F5C]/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                <span class="text-white text-sm font-medium tracking-wide">
+                  Advanced Science Labs
+                </span>
+              </div>
+            </div>
+            <!-- Gallery Item -->
+            <div class="relative group rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-xl transition-shadow glass bg-white/40 p-1 border border-white">
+              <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full rounded-lg object-cover" alt="Art Room">
+              <div class="absolute inset-1 bg-[#0B1F5C]/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                <span class="text-white text-sm font-medium tracking-wide">
+                  Creative Art Studios
+                </span>
+              </div>
+            </div>
+            <!-- Gallery Item -->
+            <div class="relative group rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-xl transition-shadow glass bg-white/40 p-1 border border-white">
+              <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full rounded-lg object-cover" alt="Campus Aerial">
+              <div class="absolute inset-1 bg-[#0B1F5C]/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                <span class="text-white text-sm font-medium tracking-wide">
+                  7.9 Acre Campus
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 text-center">
+            <a href="photo-gallery.html" class="inline-flex items-center gap-2 text-[#C9A230] font-medium hover:text-[#0B1F5C] transition-colors group">
+              View Full Gallery
+              <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 10: Admissions -->
+      <section class="py-24 relative bg-parallax" style="background-image: url('https://images.unsplash.com/photo-1524069290683-0457abfacbfa?q=80&amp;w=2070&amp;auto=format&amp;fit=crop');">
+        <div class="absolute inset-0 bg-[#0B1F5C]/75 backdrop-blur-sm z-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-semibold text-white tracking-tight mb-2">
+              Admissions Open — 2025–26
+            </h2>
+            <h3 class="text-sm text-[#C9A230] font-medium">
+              Three Categories. One Standard of Excellence.
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Card 1 -->
+            <div class="glass-navy p-8 rounded-2xl flex flex-col justify-between h-full transform transition-transform hover:-translate-y-2">
+              <div>
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-[#C9A230] mb-6">
+                  <iconify-icon icon="solar:shield-user-linear" class="text-2xl"></iconify-icon>
+                </div>
+                <h4 class="text-xl font-medium text-white mb-3">AF Category</h4>
+                <p class="text-gray-300 text-xs leading-relaxed mb-4 border-l-2 border-[#C9A230]/50 pl-3">
+                  Serving and Retired personnel of the Indian Air Force.
+                  <br>
+                  Priority based on AF guidelines.
+                </p>
+              </div>
+              <a href="#" class="text-[#C9A230] text-xs font-semibold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1 mt-4">
+                Check Status
+                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+              </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-navy p-8 rounded-2xl flex flex-col justify-between h-full transform transition-transform hover:-translate-y-2 relative overflow-hidden">
+              <div class="absolute -right-10 -top-10 w-32 h-32 bg-[#C9A230]/10 rounded-full blur-2xl pointer-events-none"></div>
+              <div>
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-[#C9A230] mb-6">
+                  <iconify-icon icon="solar:users-group-rounded-linear" class="text-2xl"></iconify-icon>
+                </div>
+                <h4 class="text-xl font-medium text-white mb-3">
+                  NAF Category
+                </h4>
+                <p class="text-gray-300 text-xs leading-relaxed mb-4 border-l-2 border-[#C9A230]/50 pl-3">
+                  Army, Navy, Paramilitary, and Civilians.
+                  <br>
+                  Subject to availability of seats.
+                </p>
+              </div>
+              <a href="#" class="text-[#C9A230] text-xs font-semibold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1 mt-4">
+                Fee Structure
+                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+              </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-navy p-8 rounded-2xl flex flex-col justify-between h-full transform transition-transform hover:-translate-y-2">
+              <div>
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-[#C9A230] mb-6">
+                  <iconify-icon icon="solar:hand-heart-linear" class="text-2xl"></iconify-icon>
+                </div>
+                <h4 class="text-xl font-medium text-white mb-3">
+                  Special Wing
+                </h4>
+                <p class="text-gray-300 text-xs leading-relaxed mb-4 border-l-2 border-[#C9A230]/50 pl-3">
+                  For differently-abled children.
+                  <br>
+                  Assessment by specialized intake committee required.
+                </p>
+              </div>
+              <a href="#" class="text-[#C9A230] text-xs font-semibold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-1 mt-4">
+                Online Registration
+                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+              </a>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button class="px-8 py-3 bg-[#C9A230] text-[#0B1F5C] text-sm font-semibold rounded-full hover:bg-white transition-colors shadow-lg shadow-black/20">
+              Proceed to Admission Portal
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 9: Principal's Desk & Section 11: Video Tour (Split Layout) -->
+      <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <!-- Principal's Desk -->
+          <div class="glass p-1 border border-gray-100 rounded-2xl shadow-xl shadow-gray-200/50 bg-gray-50/50 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-8 text-8xl text-gray-100 font-serif leading-none opacity-50 pointer-events-none">
+              "
+            </div>
+            <div class="flex flex-col sm:flex-row p-6 sm:p-8 gap-6 h-full">
+              <div class="shrink-0">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&amp;w=400&amp;auto=format&amp;fit=crop" alt="Principal" class="w-32 h-32 sm:w-40 sm:h-48 object-cover rounded-xl shadow-md border-2 border-white">
+              </div>
+              <div class="flex flex-col justify-between">
+                <div>
+                  <h2 class="text-xl font-semibold text-[#0B1F5C] tracking-tight">
+                    From the Principal's Desk
+                  </h2>
+                  <h3 class="text-xs text-[#C9A230] font-medium uppercase tracking-widest mb-4">
+                    Mrs. Poonam S Rampal
+                  </h3>
+                  <p class="text-sm text-gray-600 leading-relaxed italic mb-4">
+                    "Welcome to AFGJI. Our mission is to provide an environment
+                    where every child feels valued, empowered, and inspired to
+                    reach their full potential. Inclusivity is not just a policy
+                    here; it is the heartbeat of our institution."
+                  </p>
+                </div>
+                <a href="message-desk.html" class="text-sm text-[#0B1F5C] font-medium hover:text-[#C9A230] flex items-center gap-1 group w-max">
+                  Read Full Message
+                  <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Virtual Tour -->
+          <div class="flex flex-col justify-center">
+            <h2 class="text-3xl font-semibold text-[#0B1F5C] tracking-tight mb-6">
+              See AFGJI for Yourself
+            </h2>
+            <div class="relative aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-white transform transition-transform hover:scale-[1.01] cursor-pointer group">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center backdrop-blur-[1px]">
+                <div class="w-16 h-16 bg-[#C9A230] rounded-full flex items-center justify-center text-white shadow-lg shadow-[#C9A230]/50 group-hover:scale-110 transition-transform">
+                  <iconify-icon icon="solar:play-bold" class="text-2xl ml-1"></iconify-icon>
+                </div>
+              </div>
+              <div class="absolute bottom-4 left-4 glass px-3 py-1.5 rounded-md text-xs font-medium text-gray-800 border-white/40">
+                2-minute campus walkthrough
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 12: News & Circulars -->
+      <section class="py-24 bg-[#FAFAF7] border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- News Feed -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 relative">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold text-[#0B1F5C] flex items-center gap-2">
+                  <iconify-icon icon="solar:notes-linear" class="text-[#C9A230]"></iconify-icon>
+                  Latest News
+                </h3>
+                <a href="#" class="text-xs text-gray-500 hover:text-[#C9A230] transition-colors">
+                  View All
+                </a>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex gap-4 items-start group">
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#C9A230] mt-2 group-hover:scale-150 transition-transform"></div>
+                  <div>
+                    <a href="#" class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C] transition-colors line-clamp-2">
+                      Annual Sports Day 'Udaan' scheduled for next month.
+                      Participants to register with House Masters.
+                    </a>
+                    <div class="text-[10px] text-gray-400 mt-1 uppercase tracking-wider">
+                      Oct 12, 2024
+                    </div>
+                  </div>
+                </li>
+                <li class="flex gap-4 items-start group">
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#C9A230] mt-2 group-hover:scale-150 transition-transform"></div>
+                  <div>
+                    <a href="#" class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C] transition-colors line-clamp-2">
+                      Science Exhibition winners announced. Special Wing secures
+                      first prize in 'Innovation' category.
+                    </a>
+                    <div class="text-[10px] text-gray-400 mt-1 uppercase tracking-wider">
+                      Oct 05, 2024
+                    </div>
+                  </div>
+                </li>
+                <li class="flex gap-4 items-start group">
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#C9A230] mt-2 group-hover:scale-150 transition-transform"></div>
+                  <div>
+                    <a href="#" class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C] transition-colors line-clamp-2">
+                      Parent-Teacher Meeting for Class X and XII on coming
+                      Saturday. Timing details enclosed.
+                    </a>
+                    <div class="text-[10px] text-gray-400 mt-1 uppercase tracking-wider">
+                      Sep 28, 2024
+                    </div>
+                  </div>
+                </li>
+                <li class="flex gap-4 items-start group">
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#C9A230] mt-2 group-hover:scale-150 transition-transform"></div>
+                  <div>
+                    <a href="#" class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C] transition-colors line-clamp-2">
+                      Admission form link live for academic session 2025-26
+                      under NAF category.
+                    </a>
+                    <div class="text-[10px] text-gray-400 mt-1 uppercase tracking-wider">
+                      Sep 20, 2024
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Circulars Feed -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 relative">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold text-[#0B1F5C] flex items-center gap-2">
+                  <iconify-icon icon="solar:document-add-linear" class="text-[#C9A230]"></iconify-icon>
+                  Circulars
+                </h3>
+                <a href="#" class="text-xs text-gray-500 hover:text-[#C9A230] transition-colors">
+                  View All
+                </a>
+              </div>
+              <ul class="space-y-3">
+                <li>
+                  <a href="#" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-[#C9A230]/50 hover:bg-gray-50 transition-all group">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-red-50 text-red-500 p-2 rounded-lg">
+                        <iconify-icon icon="solar:file-download-linear" class="text-lg"></iconify-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C]">
+                          CBSE Board Exam Guidelines 2025
+                        </div>
+                        <div class="text-[10px] text-gray-400">
+                          PDF • 2.4 MB
+                        </div>
+                      </div>
+                    </div>
+                    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-gray-300 group-hover:text-[#C9A230]"></iconify-icon>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-[#C9A230]/50 hover:bg-gray-50 transition-all group">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-red-50 text-red-500 p-2 rounded-lg">
+                        <iconify-icon icon="solar:file-download-linear" class="text-lg"></iconify-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C]">
+                          Revised Winter Uniform Timings
+                        </div>
+                        <div class="text-[10px] text-gray-400">
+                          PDF • 1.1 MB
+                        </div>
+                      </div>
+                    </div>
+                    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-gray-300 group-hover:text-[#C9A230]"></iconify-icon>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-[#C9A230]/50 hover:bg-gray-50 transition-all group">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-red-50 text-red-500 p-2 rounded-lg">
+                        <iconify-icon icon="solar:file-download-linear" class="text-lg"></iconify-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C]">
+                          Half Yearly Examination Datesheet
+                        </div>
+                        <div class="text-[10px] text-gray-400">
+                          PDF • 3.5 MB
+                        </div>
+                      </div>
+                    </div>
+                    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-gray-300 group-hover:text-[#C9A230]"></iconify-icon>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-[#C9A230]/50 hover:bg-gray-50 transition-all group">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-red-50 text-red-500 p-2 rounded-lg">
+                        <iconify-icon icon="solar:file-download-linear" class="text-lg"></iconify-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-800 group-hover:text-[#0B1F5C]">
+                          Fee Structure Revision Notice 2025
+                        </div>
+                        <div class="text-[10px] text-gray-400">
+                          PDF • 800 KB
+                        </div>
+                      </div>
+                    </div>
+                    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-gray-300 group-hover:text-[#C9A230]"></iconify-icon>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0B1F5C] pt-20 pb-6 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#C9A230 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 border-b border-white/10 pb-16">
+          <!-- Col 1 -->
+          <div>
+            <a href="index.html" class="text-3xl font-semibold text-white tracking-tighter uppercase mb-4 block">
+              AFGJI
+            </a>
+            <p class="text-sm text-gray-300 mb-6 font-light leading-relaxed">
+              India's first inclusive school, shaping young minds with academic
+              rigor and the disciplinary values of the Indian Air Force since
+              1982.
+            </p>
+            <div class="flex gap-4">
+              <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#C9A230] hover:bg-[#C9A230] hover:text-[#0B1F5C] transition-colors">
+                <iconify-icon icon="solar:map-arrow-linear"></iconify-icon>
+              </a>
+              <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#C9A230] hover:bg-[#C9A230] hover:text-[#0B1F5C] transition-colors">
+                <iconify-icon icon="solar:letter-linear"></iconify-icon>
+              </a>
+              <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#C9A230] hover:bg-[#C9A230] hover:text-[#0B1F5C] transition-colors">
+                <iconify-icon icon="solar:phone-linear"></iconify-icon>
+              </a>
+            </div>
+          </div>
+
+          <!-- Col 2 -->
+          <div>
+            <h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">
+              Quick Links
+            </h4>
+            <ul class="space-y-3 text-sm text-gray-300 font-light">
+              <li>
+                <a href="our-history.html" class="hover:text-[#C9A230] transition-colors">
+                  Our History
+                </a>
+              </li>
+              <li>
+                <a href="management.html" class="hover:text-[#C9A230] transition-colors">
+                  Management
+                </a>
+              </li>
+              <li>
+                <a href="mandatory-disclosure.html" class="hover:text-[#C9A230] transition-colors">
+                  Mandatory Disclosure
+                </a>
+              </li>
+              <li>
+                <a href="online-registration.html" class="hover:text-[#C9A230] transition-colors">
+                  Admissions 2025
+                </a>
+              </li>
+              <li>
+                <a href="fee-structure.html" class="hover:text-[#C9A230] transition-colors">
+                  Fee Structure
+                </a>
+              </li>
+              <li>
+                <a href="faculty-list.html" class="hover:text-[#C9A230] transition-colors">
+                  Faculty List
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3 -->
+          <div>
+            <h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">
+              Academics
+            </h4>
+            <ul class="space-y-3 text-sm text-gray-300 font-light">
+              <li>
+                <a href="special-wing.html" class="hover:text-[#C9A230] transition-colors">
+                  Special Wing
+                </a>
+              </li>
+              <li>
+                <a href="syllabus.html" class="hover:text-[#C9A230] transition-colors">
+                  Syllabus
+                </a>
+              </li>
+              <li>
+                <a href="school-calendar.html" class="hover:text-[#C9A230] transition-colors">
+                  School Calendar
+                </a>
+              </li>
+              <li>
+                <a href="datesheet.html" class="hover:text-[#C9A230] transition-colors">
+                  Datesheet
+                </a>
+              </li>
+              <li>
+                <a href="cbse-circular.html" class="hover:text-[#C9A230] transition-colors">
+                  CBSE Circulars
+                </a>
+              </li>
+              <li>
+                <a href="swarnima.html" class="hover:text-[#C9A230] transition-colors">
+                  School Magazine
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 4 -->
+          <div>
+            <h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">
+              Contact Us
+            </h4>
+            <ul class="space-y-4 text-sm text-gray-300 font-light">
+              <li class="flex items-start gap-3">
+                <iconify-icon icon="solar:map-point-linear" class="text-[#C9A230] text-lg shrink-0 mt-0.5"></iconify-icon>
+                <span>
+                  Air Force Golden Jubilee Institute,
+                  <br>
+                  Subroto Park, New Delhi - 110010
+                </span>
+              </li>
+              <li class="flex items-center gap-3">
+                <iconify-icon icon="solar:phone-calling-linear" class="text-[#C9A230] text-lg shrink-0"></iconify-icon>
+                <span>011-25692819, 011-25691063</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <iconify-icon icon="solar:letter-opened-linear" class="text-[#C9A230] text-lg shrink-0"></iconify-icon>
+                <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8dfdffe4e3eee4fdece1a3ecebeae7e4cdeae0ece4e1a3eee2e0">[email&#160;protected]</a></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 font-light">
+          <p>
+            © 2024 Air Force Golden Jubilee Institute. All rights reserved.
+          </p>
+          <p class="mt-2 md:mt-0">
+            <span class="mr-2">Designed for Excellence.</span>
+            |
+            <a href="https://instagram.com/yashveerlabs" target="_blank" class="ml-2 hover:text-[#C9A230] transition-colors font-medium">
+              Site Made By Yashveer Singh Rajpoot
+            </a>
+          </p>
+        </div>
+
+        <p class="text-[10px] text-gray-600 mt-6 text-center md:text-left max-w-4xl mx-auto md:mx-0 opacity-50">
+          AFGJI is a recognized senior secondary, co-educational institution
+          affiliated to the Central Board of Secondary Education (CBSE), managed
+          by the Indian Air Force Educational and Cultural Society.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-[#C9A230] text-white rounded-full shadow-lg shadow-[#C9A230]/40 flex items-center justify-center transform translate-y-20 opacity-0 transition-all duration-300 z-50 hover:bg-[#0B1F5C] hover:shadow-xl focus:outline-none">
+      <iconify-icon icon="solar:alt-arrow-up-linear" class="text-xl"></iconify-icon>
+    </button>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      // Scroll Progress
+      window.addEventListener('scroll', () => {
+          const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const scrolled = (winScroll / height) * 100;
+          document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+          // Back to top button toggle
+          const bttBtn = document.getElementById('back-to-top');
+          if (winScroll > 300) {
+              bttBtn.classList.remove('translate-y-20', 'opacity-0');
+          } else {
+              bttBtn.classList.add('translate-y-20', 'opacity-0');
+          }
+
+          // Navbar collapse effect
+          const nav = document.getElementById('navbar');
+          if(winScroll > 50) {
+              nav.classList.add('py-0');
+              nav.classList.remove('py-2');
+          } else {
+              nav.classList.add('py-2');
+              nav.classList.remove('py-0');
+          }
+      });
+
+      document.getElementById('back-to-top').addEventListener('click', () => {
+          window.scrollTo({top: 0, behavior: 'smooth'});
+      });
+
+      // ── NEW MOBILE OVERLAY NAVIGATION ────────────────────────
+      (function () {
+        var overlay   = document.getElementById('mob-overlay');
+        var openBtn   = document.getElementById('mob-open-btn');
+        var closeBtn  = document.getElementById('mob-close-btn');
+
+        function openMenu() {
+          overlay.classList.add('mob-open');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+
+        function closeMenu() {
+          overlay.classList.remove('mob-open');
+          document.body.style.overflow = '';
+          openBtn.focus();
+        }
+
+        openBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+
+        // Close on Escape key
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && overlay.classList.contains('mob-open')) {
+            closeMenu();
+          }
+        });
+
+        // Accordion logic
+        document.querySelectorAll('.mob-accordion-trigger').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = this.getAttribute('data-target');
+            var panel    = document.getElementById(targetId);
+            var isOpen   = panel.classList.contains('mob-panel-open');
+
+            // Close all panels first
+            document.querySelectorAll('.mob-accordion-panel').forEach(function (p) {
+              p.classList.remove('mob-panel-open');
+            });
+            document.querySelectorAll('.mob-accordion-trigger').forEach(function (b) {
+              b.classList.remove('mob-active');
+            });
+
+            // Toggle the clicked one
+            if (!isOpen) {
+              panel.classList.add('mob-panel-open');
+              this.classList.add('mob-active');
+            }
+          });
+        });
+      })();
+      // ─────────────────────────────────────────────────────────
+
+      // Counter Animation using Intersection Observer
+      const counters = document.querySelectorAll('.counter');
+      const speed = 200;
+
+      const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  const counter = entry.target;
+                  const target = +counter.getAttribute('data-target');
+
+                  const updateCount = () => {
+                      const count = +counter.innerText;
+                      const inc = target / speed;
+
+                      if (count < target) {
+                          counter.innerText = Math.ceil(count + inc);
+                          setTimeout(updateCount, 15);
+                      } else {
+                          counter.innerText = target;
+                      }
+                  };
+                  updateCount();
+                  observer.unobserve(counter);
+              }
+          });
+      });
+
+      counters.forEach(counter => observer.observe(counter));
+
+    </script>
+  </body>
+</html>
